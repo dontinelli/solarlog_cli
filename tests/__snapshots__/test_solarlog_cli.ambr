@@ -73,12 +73,7 @@
         }),
         'events': dict({
         }),
-        'last_event': dict({
-          'end': datetime.datetime(2026, 1, 12, 17, 33, 59),
-          'error': 0,
-          'event': 6,
-          'start': datetime.datetime(2026, 1, 12, 8, 13, 31),
-        }),
+        'last_event': None,
         'name': '',
         'status': 'OFF',
       }),
