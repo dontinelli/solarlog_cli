@@ -317,7 +317,9 @@ class Client:
 
         return device_list
 
-    async def get_device_last_event(self, device: int, timeout: float | None = None) -> EventData:
+    async def get_device_last_event(
+            self, device: int, timeout: float | None = None
+        ) -> EventData | None:
         """Get list of last event/error of a device."""
 
         raw_data = await self.parse_http_response(
@@ -326,6 +328,9 @@ class Client:
             )
         )
         events = raw_data["141"][str(device)]["710"]["0"]
+
+        if not events:
+            return None
 
         return EventData(
             start=datetime.fromtimestamp(events[0][0]),
